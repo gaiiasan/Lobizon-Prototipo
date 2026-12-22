@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://iq2sei78l5vt"]
+
+[ext_resource type="Script" uid="uid://kb85yixymnr5" path="res://escenas/enemigos/nivel1/padre(npc_niv_1).gd" id="1_727an"]
+[ext_resource type="Texture2D" uid="uid://uwkxdhd4rnvq" path="res://assets/aldeanos/grandpa_walk_idle_sheet.png" id="2_l28sm"]
+[ext_resource type="StyleBox" uid="uid://d0n62okbyyel2" path="res://assets/hudsmith_dialogue/styles/slate/box_classic.tres" id="6_bymbx"]
+[ext_resource type="Theme" uid="uid://blgy4b1qqvt2p" path="res://addons/dialogue_blips/themes/paper.tres" id="7_gncmj"]
+[ext_resource type="Texture2D" uid="uid://61ew1ls3cjpe" path="res://addons/dialogue_blips/demo/art/merchant.png" id="8_x5uwo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0tc53"]
+radius = 9.0
+height = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jct25"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qddl3"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3vov"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nu3ss"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwshx"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo4qb"]
+atlas = ExtResource("2_l28sm")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f8ldy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jct25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qddl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3vov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nu3ss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwshx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo4qb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 60.0
+
+[node name="Padre(NPCNiv1)" type="CharacterBody2D" unique_id=1504263947]
+process_mode = 3
+scale = Vector2(2.8400002, 2.8400002)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_727an")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=1343800279]
+shape = SubResource("CapsuleShape2D_0tc53")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1128987125]
+texture_filter = 1
+scale = Vector2(1.0393082, 1.0393082)
+sprite_frames = SubResource("SpriteFrames_f8ldy")
+animation = &"idle"
+
+[node name="AreaDeInteraccion" type="Area2D" parent="." unique_id=197155838]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeInteraccion" unique_id=1923580570]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Dialogo" type="PanelContainer" parent="." unique_id=53803674]
+visible = false
+self_modulate = Color(1, 1, 1, 0.5411765)
+texture_filter = 1
+offset_left = -25.2795
+offset_top = -24.295773
+offset_right = 44.43455
+offset_bottom = -2.2957726
+scale = Vector2(0.7464789, 0.7464789)
+theme_override_styles/panel = ExtResource("6_bymbx")
+
+[node name="Label" type="Label" parent="Dialogo" unique_id=1376106613]
+texture_filter = 1
+custom_minimum_size = Vector2(48.28, 0)
+layout_mode = 2
+theme = ExtResource("7_gncmj")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 4
+text = "Presiona [ESPACIO] para interactuar"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=880912604]
+process_mode = 3
+layer = 5
+
+[node name="DialogoNPC" type="PanelContainer" parent="CanvasLayer" unique_id=943463617]
+visible = false
+self_modulate = Color(1, 1, 1, 0.5411765)
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -128.0
+offset_right = -25.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("6_bymbx")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DialogoNPC" unique_id=1857835033]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DialogoNPC/HBoxContainer" unique_id=1285861546]
+layout_mode = 2
+texture = ExtResource("8_x5uwo")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DialogoNPC/HBoxContainer" unique_id=2017948835]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/DialogoNPC/HBoxContainer/VBoxContainer" unique_id=58237109]
+texture_filter = 1
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme = ExtResource("7_gncmj")
+theme_override_colors/font_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+theme_override_font_sizes/font_size = 27
+text = "Papá"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/DialogoNPC/HBoxContainer/VBoxContainer" unique_id=693929871]
+texture_filter = 1
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme = ExtResource("7_gncmj")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "Presiona [ESPACIO] para interactuar"
+autowrap_mode = 3
+
+[connection signal="body_entered" from="AreaDeInteraccion" to="." method="_on_area_de_interaccion_body_entered"]
+[connection signal="body_exited" from="AreaDeInteraccion" to="." method="_on_area_de_interaccion_body_exited"]

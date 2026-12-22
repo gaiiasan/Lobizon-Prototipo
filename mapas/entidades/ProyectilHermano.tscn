@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b8hrrqjl7v41p"]
+
+[ext_resource type="Script" uid="uid://wqw7yiikdk43" path="res://mapas/entidades/proyectil_hermano.gd" id="1_0w2jv"]
+[ext_resource type="Texture2D" uid="uid://dv8d2fmbbxf14" path="res://addons/BulletUpHell/Bullet/Sprites/Bullet_11.png" id="2_1imsm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="ProyectilHermano" type="Area2D" unique_id=895367988]
+collision_mask = 4
+script = ExtResource("1_0w2jv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=649895957]
+texture_filter = 1
+texture = ExtResource("2_1imsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=459018300]
+shape = SubResource("CircleShape2D_g4v7s")

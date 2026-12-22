@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://x3bkt8drs4wu"]
+
+[ext_resource type="Script" uid="uid://c7bsk0xjq44ep" path="res://mapas/nivel1/madre(npc_niv_1).gd" id="1_xfcp8"]
+[ext_resource type="Texture2D" uid="uid://bx1gm0kljv27w" path="res://assets/aldeanos/grandma_walk_idle_sheet.png" id="7_jw7jo"]
+[ext_resource type="Texture2D" uid="uid://61ew1ls3cjpe" path="res://addons/dialogue_blips/demo/art/merchant.png" id="8_5xrso"]
+[ext_resource type="Texture2D" uid="uid://dm8433qyaqxhn" path="res://assets/PLAYER1/cowboy_reload_right_spritesheet.png" id="16_jlmql"]
+[ext_resource type="Texture2D" uid="uid://de3j2psij31qr" path="res://assets/PLAYER1/cowboy_attack_right-spritesheet.png" id="17_soo3b"]
+[ext_resource type="Texture2D" uid="uid://te4vqxgsln5o" path="res://assets/PLAYER1/cowboy_walk_right-spritesheet.png" id="18_0slmj"]
+[ext_resource type="StyleBox" uid="uid://d0n62okbyyel2" path="res://assets/hudsmith_dialogue/styles/slate/box_classic.tres" id="20_vh7c6"]
+[ext_resource type="Theme" uid="uid://blgy4b1qqvt2p" path="res://addons/dialogue_blips/themes/paper.tres" id="21_ite7j"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0tc53"]
+radius = 9.0
+height = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xrso"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2jaa"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uhmm"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw6tv"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvj6y"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgext"]
+atlas = ExtResource("7_jw7jo")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8fx0"]
+atlas = ExtResource("16_jlmql")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujhwo"]
+atlas = ExtResource("16_jlmql")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2er6"]
+atlas = ExtResource("16_jlmql")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orsay"]
+atlas = ExtResource("17_soo3b")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beghn"]
+atlas = ExtResource("17_soo3b")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0quts"]
+atlas = ExtResource("17_soo3b")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tc53"]
+atlas = ExtResource("17_soo3b")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8ldy"]
+atlas = ExtResource("17_soo3b")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12h0a"]
+atlas = ExtResource("18_0slmj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eapdk"]
+atlas = ExtResource("18_0slmj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe7yo"]
+atlas = ExtResource("18_0slmj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54vd5"]
+atlas = ExtResource("18_0slmj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f8ldy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xrso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2jaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uhmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iw6tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvj6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgext")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8fx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujhwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2er6")
+}],
+"loop": 1,
+"name": &"reload",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orsay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beghn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0quts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tc53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8ldy")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12h0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eapdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe7yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54vd5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 60.0
+
+[node name="Madre(NPCNiv1)" type="CharacterBody2D" unique_id=1504263947]
+process_mode = 3
+scale = Vector2(2.8400002, 2.8400002)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_xfcp8")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=1343800279]
+shape = SubResource("CapsuleShape2D_0tc53")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1128987125]
+texture_filter = 1
+scale = Vector2(1.0393082, 1.0393082)
+sprite_frames = SubResource("SpriteFrames_f8ldy")
+animation = &"idle"
+
+[node name="AreaDeInteraccion" type="Area2D" parent="." unique_id=197155838]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeInteraccion" unique_id=1923580570]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Dialogo" type="PanelContainer" parent="." unique_id=53803674]
+self_modulate = Color(1, 1, 1, 0.5411765)
+texture_filter = 1
+offset_left = -25.2795
+offset_top = -24.295773
+offset_right = 44.43455
+offset_bottom = -2.2957726
+scale = Vector2(0.7464789, 0.7464789)
+theme_override_styles/panel = ExtResource("20_vh7c6")
+
+[node name="Label" type="Label" parent="Dialogo" unique_id=1376106613]
+texture_filter = 1
+custom_minimum_size = Vector2(48.28, 0)
+layout_mode = 2
+theme = ExtResource("21_ite7j")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 4
+text = "Presiona [ESPACIO] para interactuar"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=880912604]
+process_mode = 3
+layer = 5
+
+[node name="DialogoNPC" type="PanelContainer" parent="CanvasLayer" unique_id=943463617]
+visible = false
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -128.0
+offset_right = -25.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("20_vh7c6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DialogoNPC" unique_id=1857835033]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DialogoNPC/HBoxContainer" unique_id=1285861546]
+layout_mode = 2
+texture = ExtResource("8_5xrso")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DialogoNPC/HBoxContainer" unique_id=2017948835]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/DialogoNPC/HBoxContainer/VBoxContainer" unique_id=58237109]
+texture_filter = 1
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme = ExtResource("21_ite7j")
+theme_override_colors/font_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+theme_override_font_sizes/font_size = 27
+text = "Mamá"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="CanvasLayer/DialogoNPC/HBoxContainer/VBoxContainer" unique_id=693929871]
+texture_filter = 1
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme = ExtResource("21_ite7j")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "Presiona [ESPACIO] para interactuar"
+autowrap_mode = 3
+
+[connection signal="body_entered" from="AreaDeInteraccion" to="." method="_on_area_de_interaccion_body_entered"]
+[connection signal="body_exited" from="AreaDeInteraccion" to="." method="_on_area_de_interaccion_body_exited"]

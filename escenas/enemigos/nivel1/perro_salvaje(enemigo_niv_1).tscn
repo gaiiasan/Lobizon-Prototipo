@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://vrkk6bmbrofr"]
+
+[ext_resource type="Script" uid="uid://tl54bcss1rd4" path="res://mapas/nivel1/perro_salvaje(enemigo_niv_1).gd" id="1_3fsy7"]
+[ext_resource type="Texture2D" uid="uid://cbfxws5eqm4hv" path="res://assets/Shadow dog-Sheet.png" id="2_pi5iv"]
+[ext_resource type="Script" uid="uid://bvv4ff7am47qq" path="res://mapas/entidades/entidad.gd" id="3_08t81"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
+radius = 8.0
+height = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
+radius = 46.900993
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imyj4"]
+size = Vector2(27.47252, 5.0976806)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68ere"]
+size = Vector2(27.47252, 5.0976806)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyybj"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(608, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmik0"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(640, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up32c"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(672, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vl868"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(704, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs22y"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(736, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83q35"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(768, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvcvc"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g01lr"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kctjg"]
+atlas = ExtResource("2_pi5iv")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyybj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmik0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_up32c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vl868")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs22y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83q35")
+}],
+"loop": 0,
+"name": &"bite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvcvc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g01lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kctjg")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="PerroSalvaje(EnemigoNiv1)" type="CharacterBody2D" unique_id=2093153559]
+scale = Vector2(1.5600007, 1.5600007)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_3fsy7")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=196204286]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_57qmd")
+
+[node name="Vision" type="Area2D" parent="." unique_id=1616597640]
+scale = Vector2(5.4800014, 5.4800014)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision" unique_id=660466661]
+shape = SubResource("CircleShape2D_d0u6y")
+
+[node name="Ataque" type="Area2D" parent="." unique_id=119083986]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ataque" unique_id=707818109]
+scale = Vector2(1.6799997, 1.6799997)
+shape = SubResource("RectangleShape2D_imyj4")
+debug_color = Color(0.97078675, 0, 0.45557922, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ataque" unique_id=207544185]
+position = Vector2(-1.6626708e-14, 0)
+rotation = 1.5707964
+scale = Vector2(1.6799997, 1.6799997)
+shape = SubResource("RectangleShape2D_68ere")
+debug_color = Color(0.97078675, 0, 0.45557922, 0.41960785)
+
+[node name="Entidad" type="Node" parent="." unique_id=90635637]
+script = ExtResource("3_08t81")
+vida_maxima = 40.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=573197616]
+texture_filter = 1
+position = Vector2(0, -7.6923046)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"bite"
+frame = 5
+frame_progress = 1.0

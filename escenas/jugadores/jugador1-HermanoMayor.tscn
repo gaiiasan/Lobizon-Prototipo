@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://iry4dgc1l2wb"]
+
+[ext_resource type="Script" uid="uid://b5xh87tg1tcr5" path="res://mapas/jugadores/player.gd" id="1_omlew"]
+[ext_resource type="PackedScene" uid="uid://b8hrrqjl7v41p" path="res://mapas/entidades/ProyectilHermano.tscn" id="2_b47o1"]
+[ext_resource type="PackedScene" uid="uid://dkd23jrhqy7vc" path="res://mapas/entidades/ChanclaHermano.tscn" id="3_b47o1"]
+[ext_resource type="Texture2D" uid="uid://de3j2psij31qr" path="res://assets/PLAYER1/cowboy_attack_right-spritesheet.png" id="3_m4q8a"]
+[ext_resource type="Texture2D" uid="uid://7xnmpd7rnhmq" path="res://assets/PLAYER1/cowboy_idle_right_spritesheet.png" id="4_7bcjp"]
+[ext_resource type="Texture2D" uid="uid://dm8433qyaqxhn" path="res://assets/PLAYER1/cowboy_reload_right_spritesheet.png" id="5_468tm"]
+[ext_resource type="Texture2D" uid="uid://te4vqxgsln5o" path="res://assets/PLAYER1/cowboy_walk_right-spritesheet.png" id="6_4che4"]
+[ext_resource type="Script" uid="uid://bvv4ff7am47qq" path="res://mapas/entidades/entidad.gd" id="7_cat8k"]
+[ext_resource type="StyleBox" uid="uid://bpqnwppfnwtbv" path="res://assets/hudsmith_dialogue/styles/slate/box_bubble.tres" id="8_70tpj"]
+[ext_resource type="Theme" uid="uid://blgy4b1qqvt2p" path="res://addons/dialogue_blips/themes/paper.tres" id="9_jy8ig"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 9.803925
+height = 25.490234
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0quts"]
+atlas = ExtResource("3_m4q8a")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yuub"]
+atlas = ExtResource("4_7bcjp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r10ev"]
+atlas = ExtResource("4_7bcjp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7io25"]
+atlas = ExtResource("4_7bcjp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx8g3"]
+atlas = ExtResource("4_7bcjp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8fx0"]
+atlas = ExtResource("5_468tm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujhwo"]
+atlas = ExtResource("5_468tm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2er6"]
+atlas = ExtResource("5_468tm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orsay"]
+atlas = ExtResource("3_m4q8a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beghn"]
+atlas = ExtResource("3_m4q8a")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tc53"]
+atlas = ExtResource("3_m4q8a")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8ldy"]
+atlas = ExtResource("3_m4q8a")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12h0a"]
+atlas = ExtResource("6_4che4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eapdk"]
+atlas = ExtResource("6_4che4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe7yo"]
+atlas = ExtResource("6_4che4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54vd5"]
+atlas = ExtResource("6_4che4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0quts")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5yuub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r10ev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7io25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx8g3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8fx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujhwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2er6")
+}],
+"loop": 1,
+"name": &"reload",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orsay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beghn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0quts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tc53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8ldy")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12h0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eapdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe7yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54vd5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Jugador" type="CharacterBody2D" unique_id=1981147303 groups=["hermanomayor", "players"]]
+collision_mask = 142
+script = ExtResource("1_omlew")
+escena_proyectil = ExtResource("2_b47o1")
+chancla_hermano = ExtResource("3_b47o1")
+
+[node name="Col" type="CollisionShape2D" parent="." unique_id=2058630536]
+position = Vector2(0, -3.4313736)
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=710875270]
+texture_filter = 1
+position = Vector2(-2.3841858e-07, -2.3841858e-07)
+scale = Vector2(1.2254909, 1.2254909)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"shoot"
+
+[node name="Entidad" type="Node" parent="." unique_id=1663000001]
+script = ExtResource("7_cat8k")
+
+[node name="Revivir" type="PanelContainer" parent="." unique_id=880140871]
+visible = false
+texture_filter = 1
+offset_left = -35.294125
+offset_top = -33.898308
+offset_right = 61.973087
+offset_bottom = -2.8983078
+scale = Vector2(0.7464789, 0.7464789)
+theme_override_styles/panel = ExtResource("8_70tpj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Revivir" unique_id=1990879748]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Revivir/VBoxContainer" unique_id=1636519953]
+custom_minimum_size = Vector2(48.28, 0)
+layout_mode = 2
+theme = ExtResource("9_jy8ig")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 5
+text = "¡Presiona Click Izq para revivir!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Revivir/VBoxContainer" unique_id=906164916]
+custom_maximum_size = Vector2(-1, 9.57)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+max_value = 10.0
+step = 0.1
+
+[node name="PuntoDisparo" type="Marker2D" parent="." unique_id=1382784294]
+position = Vector2(8.823532, 2.9411774)
