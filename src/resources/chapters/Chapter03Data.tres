@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://cn2k4r8eyyk1d"]
+
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_54gtx"]
+
+[resource]
+script = ExtResource("1_54gtx")
+chapter_id = &"chapter_03"
+chapter_title = "CAPÍTULO III"
+subtitle = "JASY JATERÉ"
+metadata/_custom_type_script = "uid://b14w33ueudbda"

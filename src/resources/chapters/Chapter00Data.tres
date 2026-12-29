@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://ueh2i4qcrhr6"]
+
+[ext_resource type="PackedScene" uid="uid://bbmrk73hclvyq" path="res://mapas/nivel1/nivel1.tscn" id="1_qvdy8"]
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_u3ee0"]
+
+[resource]
+script = ExtResource("1_u3ee0")
+chapter_id = &"chapter_00"
+chapter_title = "PRÓLOGO"
+subtitle = "La primera iglesia"
+intro_text = "Una noche que cambiará todo..."
+chapter_scene = ExtResource("1_qvdy8")
+metadata/_custom_type_script = "uid://b14w33ueudbda"

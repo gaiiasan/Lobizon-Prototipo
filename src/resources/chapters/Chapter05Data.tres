@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://xghc6fojw8hw"]
+
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_jc3qt"]
+
+[resource]
+script = ExtResource("1_jc3qt")
+chapter_id = &"chapter_05"
+chapter_title = "CAPÍTULO V"
+subtitle = "El padre"
+metadata/_custom_type_script = "uid://b14w33ueudbda"

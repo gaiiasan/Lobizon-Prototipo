@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://tqsa5wk67b3b"]
+
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_m0m4n"]
+
+[resource]
+script = ExtResource("1_m0m4n")
+chapter_id = &"chapter_04"
+chapter_title = "CAPÍTULO IV"
+subtitle = "MOÑÁI Y MBÓI"
+metadata/_custom_type_script = "uid://b14w33ueudbda"

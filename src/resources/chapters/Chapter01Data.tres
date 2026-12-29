@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://cj1rkgtdq8qvv"]
+
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_e6vml"]
+
+[resource]
+script = ExtResource("1_e6vml")
+chapter_id = &"chapter_01"
+chapter_title = "CAPÍTULO I"
+subtitle = "AO AO"
+metadata/_custom_type_script = "uid://b14w33ueudbda"

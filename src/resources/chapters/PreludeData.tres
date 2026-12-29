@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://djiku5sajj2k3"]
+
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_6132y"]
+
+[resource]
+script = ExtResource("1_6132y")
+chapter_id = &"prelude"
+chapter_title = "PRELUDIO"
+subtitle = "La sexta iglesia"
+content_type = "Cinemática"
+metadata/_custom_type_script = "uid://b14w33ueudbda"
