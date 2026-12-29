@@ -1,6 +1,6 @@
 
 extends Node
-class_name Entidad
+class_name EntidadVIEJA
 
 signal vida_cambiada(vida_actual, vida_maxima)
 signal entidad_muerta

@@ -26,7 +26,7 @@
 [ext_resource type="Script" uid="uid://dtg231woj82vf" path="res://addons/BulletUpHell/Nodes/BuHBulletProperties.gd" id="24_steuw"]
 [ext_resource type="Script" uid="uid://jrpxpaxdndhj" path="res://addons/BulletUpHell/Bullet/animStates.gd" id="25_2u5dm"]
 [ext_resource type="Script" uid="uid://ccuvd8n2fv7ry" path="res://addons/BulletUpHell/Bullet/BulletProps.gd" id="26_jp4uo"]
-[ext_resource type="Script" uid="uid://bvv4ff7am47qq" path="res://mapas/entidades/entidad.gd" id="27_8j2vb"]
+[ext_resource type="Script" uid="uid://cln7qqe3qpinb" path="res://src/gameplay/entities/Entity.gd" id="27_m65al"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73ibu"]
 atlas = ExtResource("2_hvblh")
@@ -992,7 +992,7 @@ props = SubResource("PackedDataContainer_w1256")
 metadata/_custom_type_script = "uid://dtg231woj82vf"
 
 [node name="Entidad" type="Node" parent="." unique_id=1233451181]
-script = ExtResource("27_8j2vb")
+script = ExtResource("27_m65al")
 vida_maxima = 60.0
 
 [connection signal="body_entered" from="Deteccion" to="." method="_on_deteccion_body_entered"]

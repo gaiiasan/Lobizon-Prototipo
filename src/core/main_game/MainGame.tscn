@@ -10,12 +10,17 @@
 [ext_resource type="Resource" uid="uid://tqsa5wk67b3b" path="res://src/resources/chapters/Chapter04Data.tres" id="8_gty18"]
 [ext_resource type="Resource" uid="uid://djiku5sajj2k3" path="res://src/resources/chapters/PreludeData.tres" id="9_g6p8u"]
 [ext_resource type="Resource" uid="uid://xghc6fojw8hw" path="res://src/resources/chapters/Chapter05Data.tres" id="10_abs11"]
+[ext_resource type="Script" uid="uid://dp3kjtadhnoix" path="res://src/core/main_game/GestorDePartida.gd" id="11_abs11"]
+[ext_resource type="PackedScene" uid="uid://ckeenxyjp5aeh" path="res://src/gameplay/entities/players/hermano_mayor/HermanoMayor.tscn" id="11_gty18"]
 [ext_resource type="PackedScene" uid="uid://bxmd6fltact1a" path="res://src/ui/transitions/ChapterTransition.tscn" id="11_u08as"]
+[ext_resource type="PackedScene" uid="uid://c6nx7tpnljroq" path="res://src/gameplay/entities/players/lobizon/Lobizon.tscn" id="12_g6p8u"]
+[ext_resource type="PackedScene" uid="uid://gv0utqctrx52" path="res://src/ui/hud/HUD.tscn" id="13_abs11"]
+[ext_resource type="PackedScene" uid="uid://cxcgp5wsobexu" path="res://escenas/enemigos/nivel1/aldeano(enemigo_niv_1).tscn" id="13_g6p8u"]
+[ext_resource type="PackedScene" uid="uid://bdnyw6h23v6hq" path="res://src/ui/transitions/LocuraEfecto.tscn" id="14_jb2a4"]
 
 [node name="MainGame" type="Node" unique_id=840501212]
 process_mode = 3
 script = ExtResource("1_l3iix")
-start_campaign_on_ready = true
 
 [node name="Systems" type="Node" parent="." unique_id=1561661164]
 
@@ -24,6 +29,9 @@ script = ExtResource("2_o4umv")
 chapters = Array[ExtResource("3_s3heg")]([ExtResource("4_u08as"), ExtResource("5_wr0c4"), ExtResource("6_31gwk"), ExtResource("7_nr8y6"), ExtResource("8_gty18"), ExtResource("9_g6p8u"), ExtResource("10_abs11")])
 debug_mode = true
 
+[node name="GestorDePartida" type="Node" parent="Systems" unique_id=899823842]
+script = ExtResource("11_abs11")
+
 [node name="World" type="Node2D" parent="." unique_id=2146925473]
 process_mode = 1
 
@@ -31,11 +39,26 @@ process_mode = 1
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1537243333]
 
+[node name="Jugador" parent="World/EntityRoot" unique_id=1981147303 instance=ExtResource("11_gty18")]
+
+[node name="Jugador2" parent="World/EntityRoot" unique_id=2046033522 instance=ExtResource("12_g6p8u")]
+
+[node name="Aldeano(EnemigoNiv1)" parent="World/EntityRoot" unique_id=1504263947 instance=ExtResource("13_g6p8u")]
+position = Vector2(968.0001, 296.00003)
+
+[node name="Aldeano(EnemigoNiv1)2" parent="World/EntityRoot" unique_id=421397483 instance=ExtResource("13_g6p8u")]
+position = Vector2(796.99994, 102.999985)
+
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=380981446]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1625390003]
 process_mode = 1
 layer = 10
+
+[node name="Hud" parent="HUD" unique_id=1211608690 instance=ExtResource("13_abs11")]
+layer = 3
+
+[node name="LocuraEfecto" parent="." unique_id=1238199193 instance=ExtResource("14_jb2a4")]
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1797892444]
 process_mode = 2
@@ -44,6 +67,7 @@ layer = 20
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=949110160]
 process_mode = 3
 layer = 30
+visible = false
 
 [node name="ChapterTransition" parent="TransitionLayer" unique_id=868749792 instance=ExtResource("11_u08as")]
 

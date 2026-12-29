@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ugyu75bqbw5x"]
+
+[ext_resource type="Script" uid="uid://bwujiedwrw8u0" path="res://src/core/main_game/MainGame.gd" id="1_l3iix"]
+[ext_resource type="Script" uid="uid://caanb17bs355p" path="res://src/core/chapter_flow/ChapterFlow.gd" id="2_o4umv"]
+[ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="3_s3heg"]
+[ext_resource type="Resource" uid="uid://ueh2i4qcrhr6" path="res://src/resources/chapters/Chapter00Data.tres" id="4_u08as"]
+[ext_resource type="Resource" uid="uid://cj1rkgtdq8qvv" path="res://src/resources/chapters/Chapter01Data.tres" id="5_wr0c4"]
+[ext_resource type="Resource" uid="uid://uvxdoebvxmom" path="res://src/resources/chapters/Chapter02Data.tres" id="6_31gwk"]
+[ext_resource type="Resource" uid="uid://cn2k4r8eyyk1d" path="res://src/resources/chapters/Chapter03Data.tres" id="7_nr8y6"]
+[ext_resource type="Resource" uid="uid://tqsa5wk67b3b" path="res://src/resources/chapters/Chapter04Data.tres" id="8_gty18"]
+[ext_resource type="Resource" uid="uid://djiku5sajj2k3" path="res://src/resources/chapters/PreludeData.tres" id="9_g6p8u"]
+[ext_resource type="Resource" uid="uid://xghc6fojw8hw" path="res://src/resources/chapters/Chapter05Data.tres" id="10_abs11"]
+[ext_resource type="PackedScene" uid="uid://ckeenxyjp5aeh" path="res://src/gameplay/entities/players/hermano_mayor/HermanoMayor.tscn" id="11_gty18"]
+[ext_resource type="PackedScene" uid="uid://bxmd6fltact1a" path="res://src/ui/transitions/ChapterTransition.tscn" id="11_u08as"]
+[ext_resource type="PackedScene" uid="uid://c6nx7tpnljroq" path="res://src/gameplay/entities/players/lobizon/Lobizon.tscn" id="12_g6p8u"]
+[ext_resource type="PackedScene" uid="uid://gv0utqctrx52" path="res://src/ui/hud/HUD.tscn" id="13_abs11"]
+[ext_resource type="PackedScene" uid="uid://bdnyw6h23v6hq" path="res://src/ui/transitions/LocuraEfecto.tscn" id="14_jb2a4"]
+
+[node name="MainGame" type="Node" unique_id=840501212]
+process_mode = 3
+script = ExtResource("1_l3iix")
+
+[node name="Systems" type="Node" parent="." unique_id=1561661164]
+
+[node name="ChapterFlow" type="Node" parent="Systems" unique_id=779839899]
+script = ExtResource("2_o4umv")
+chapters = Array[ExtResource("3_s3heg")]([ExtResource("4_u08as"), ExtResource("5_wr0c4"), ExtResource("6_31gwk"), ExtResource("7_nr8y6"), ExtResource("8_gty18"), ExtResource("9_g6p8u"), ExtResource("10_abs11")])
+debug_mode = true
+
+[node name="World" type="Node2D" parent="." unique_id=2146925473]
+process_mode = 1
+
+[node name="LevelRoot" type="Node2D" parent="World" unique_id=1586006187]
+
+[node name="EntityRoot" type="Node2D" parent="World" unique_id=1537243333]
+
+[node name="Jugador" parent="World/EntityRoot" unique_id=1981147303 instance=ExtResource("11_gty18")]
+
+[node name="Jugador2" parent="World/EntityRoot" unique_id=2046033522 instance=ExtResource("12_g6p8u")]
+
+[node name="EffectRoot" type="Node2D" parent="World" unique_id=380981446]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1625390003]
+process_mode = 1
+layer = 10
+
+[node name="Hud" parent="HUD" unique_id=1211608690 instance=ExtResource("13_abs11")]
+
+[node name="LocuraEfecto" parent="." unique_id=1238199193 instance=ExtResource("14_jb2a4")]
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1797892444]
+process_mode = 2
+layer = 20
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=949110160]
+process_mode = 3
+layer = 30
+visible = false
+
+[node name="ChapterTransition" parent="TransitionLayer" unique_id=868749792 instance=ExtResource("11_u08as")]
+
+[node name="DebugLayer" type="CanvasLayer" parent="." unique_id=755912773]
+process_mode = 3
+layer = 40

@@ -20,8 +20,10 @@ var enemigos_golpeados: Array[Node] = []
 @export var locura_maxima := 100.0
 @export var locura_por_danio := 30.0
 var locura_actual := 0.0
-@onready var barra_locura: ProgressBar = $"../../UI/BarrasAbajo/UI-Lobizon/VBoxContainer/locura-Lobizon"
-@onready var oscuridad: ColorRect = $"../../UI/locura/ColorRect"
+signal locura_actualizada(valor: float, maximo: float)
+signal locura_iniciada
+#@onready var barra_locura: ProgressBar = $"../../UI/BarrasAbajo/UI-Lobizon/VBoxContainer/locura-Lobizon"
+#@onready var oscuridad: ColorRect = $"../../UI/locura/ColorRect"
 var en_locura := false
 
 var esta_atacando := false
@@ -93,37 +95,35 @@ func recibir_chancla(cantidad: float):
 	sprite.play("hurt")
 
 func bajar_locura(cantidad: float):
-	if locura_actual >= locura_maxima or locura_actual <= 0:
+	if locura_actual <= 0:
 		return
-	
 
-	locura_actual = min(locura_actual - cantidad, locura_maxima)
-	barra_locura.value = locura_actual
+	locura_actual = maxf(locura_actual - cantidad, 0.0)
+	locura_actualizada.emit(locura_actual, locura_maxima)
+	
 
 func aumentar_locura(cantidad: float):
 	if locura_actual >= locura_maxima:
 		return
 
-	locura_actual = min(locura_actual + cantidad, locura_maxima)
-	barra_locura.value = locura_actual
+	locura_actual = minf(locura_actual + cantidad, locura_maxima)
+	locura_actualizada.emit(locura_actual, locura_maxima)
 
 	if locura_actual >= locura_maxima:
 		print("AGHHHHHHHHHHH ME ENLOQUECIIIIIIIII")
 		iniciar_locura()
 
 func iniciar_locura():
-	$Entidad.vida_actual  = 10000000
+	$Entidad.vida_actual = 10000000
 	$Entidad.vida_maxima = 10000000
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	locura_iniciada.emit()
+
 	get_tree().paused = true
-	oscuridad.visible = true
-
-	var tween = create_tween()
-	tween.tween_property(oscuridad, "color:a", 0.60, 3.0)
-
-	await tween.finished
-
+	await get_tree().create_timer(3.0).timeout
 	get_tree().paused = false
+
 	en_locura = true
 	
 func perseguir_hermano(delta):

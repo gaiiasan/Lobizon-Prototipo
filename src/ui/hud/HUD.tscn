@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://gv0utqctrx52"]
+
+[ext_resource type="Texture2D" uid="uid://dm35xsdk765po" path="res://addons/dialogue_blips/demo/art/kid.png" id="1_px1xl"]
+[ext_resource type="Script" uid="uid://dl6tplyw4uki4" path="res://src/ui/hud/hud.gd" id="1_wnw8p"]
+[ext_resource type="Texture2D" uid="uid://m0fn30121g30" path="res://addons/dialogue_blips/demo/art/cat.png" id="2_wnw8p"]
+[ext_resource type="PackedScene" uid="uid://di45r5eyxcqsj" path="res://src/ui/hud/gameover.tscn" id="4_lmh03"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1211608690]
+script = ExtResource("1_wnw8p")
+
+[node name="Jugadores UI" type="Control" parent="." unique_id=544468374]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BarrasAbajo" type="HBoxContainer" parent="Jugadores UI" unique_id=1686186922]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 532.0
+offset_right = 1082.0
+offset_bottom = 593.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 305
+alignment = 1
+
+[node name="UI-HermanoMayor" type="HBoxContainer" parent="Jugadores UI/BarrasAbajo" unique_id=1120273726]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Jugadores UI/BarrasAbajo/UI-HermanoMayor" unique_id=55585217]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+texture = ExtResource("1_px1xl")
+expand_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Jugadores UI/BarrasAbajo/UI-HermanoMayor" unique_id=1915002707]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Jugadores UI/BarrasAbajo/UI-HermanoMayor/VBoxContainer" unique_id=1290607649]
+layout_mode = 2
+text = "Hermano Mayor"
+
+[node name="vida-HermanoMayor" type="ProgressBar" parent="Jugadores UI/BarrasAbajo/UI-HermanoMayor/VBoxContainer" unique_id=1381762176]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+value = 100.0
+
+[node name="UI-Lobizon" type="HBoxContainer" parent="Jugadores UI/BarrasAbajo" unique_id=1347993973]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Jugadores UI/BarrasAbajo/UI-Lobizon" unique_id=1728258822]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="Jugadores UI/BarrasAbajo/UI-Lobizon/VBoxContainer" unique_id=444458833]
+layout_mode = 2
+text = "Lobizón"
+horizontal_alignment = 2
+
+[node name="locura-Lobizon" type="ProgressBar" parent="Jugadores UI/BarrasAbajo/UI-Lobizon/VBoxContainer" unique_id=1059676768]
+custom_minimum_size = Vector2(350, 0)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+
+[node name="vida-Lobizon" type="ProgressBar" parent="Jugadores UI/BarrasAbajo/UI-Lobizon/VBoxContainer" unique_id=156679420]
+custom_minimum_size = Vector2(350, 20)
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+value = 100.0
+
+[node name="TextureRect" type="TextureRect" parent="Jugadores UI/BarrasAbajo/UI-Lobizon" unique_id=99432412]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+texture = ExtResource("2_wnw8p")
+expand_mode = 4
+
+[node name="GAMEOVER" parent="." unique_id=1937755330 instance=ExtResource("4_lmh03")]
