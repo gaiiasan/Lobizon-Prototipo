@@ -160,6 +160,7 @@ func estampida():
 			continue
 
 		# ANTICIPACIÓN
+		
 		var posicion_objetivo = objetivo.global_position
 		var direccion = global_position.direction_to(posicion_objetivo)
 

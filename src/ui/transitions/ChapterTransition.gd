@@ -45,8 +45,6 @@ func play_transition(data: ChapterData) -> void:
 	# Avisar que la pantalla está completamente cubierta.
 	transition_finished.emit()
 
-
-
 func reveal_level() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, fade_duration)

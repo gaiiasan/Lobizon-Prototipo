@@ -87,7 +87,7 @@ func recibir_danio(cantidad: float):
 	aumentar_locura(locura_por_danio)
 	sprite.play("hurt")
 
-func recibir_chancla(cantidad: float):
+func recibir_chancla(_cantidad: float):
 	if entidad.esta_muerta:
 		return
 
@@ -126,7 +126,7 @@ func iniciar_locura():
 
 	en_locura = true
 	
-func perseguir_hermano(delta):
+func perseguir_hermano(_delta):
 	var hermano = get_tree().get_first_node_in_group("hermanomayor")
 
 	if not is_instance_valid(hermano):
