@@ -110,6 +110,7 @@ layer = 20
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=949110160]
 process_mode = 3
 layer = 30
+visible = false
 
 [node name="ChapterTransition" parent="TransitionLayer" unique_id=868749792 instance=ExtResource("11_u08as")]
 
@@ -118,9 +119,62 @@ process_mode = 3
 layer = 40
 
 [node name="BotonSiguienteCapitulo" type="Button" parent="DebugLayer" unique_id=1559603446]
-offset_left = 40.0
-offset_top = 32.0
-offset_right = 253.0
-offset_bottom = 80.0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 222.0
+offset_bottom = 55.0
 focus_mode = 0
-text = "SIGUEINTE CAPITULO"
+text = "SIGUIENTE CAPITULO"
+
+[node name="FoldableContainer" type="FoldableContainer" parent="DebugLayer" unique_id=2011889745]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = -927.0
+offset_bottom = -308.0
+grow_horizontal = 2
+grow_vertical = 2
+folded = true
+title = "Seleccion de Capitulo"
+title_text_overrun_behavior = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugLayer/FoldableContainer" unique_id=1393512715]
+visible = false
+layout_mode = 2
+
+[node name="CAPITULO 0" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=1627761455]
+layout_mode = 2
+text = "TUTORIAL - PROLOGO"
+autowrap_mode = 3
+
+[node name="CAPITULO 1" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=858795998]
+layout_mode = 2
+text = "CAP 1"
+autowrap_mode = 3
+
+[node name="CAPITULO 2" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=1057523244]
+layout_mode = 2
+text = "CAP 2"
+autowrap_mode = 3
+
+[node name="CAPITULO 3" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=119580179]
+layout_mode = 2
+text = "CAP 3"
+autowrap_mode = 3
+
+[node name="CAPITULO 4" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=466174568]
+layout_mode = 2
+text = "CAP 4"
+autowrap_mode = 3
+
+[node name="CAPITULO 6" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=935979576]
+layout_mode = 2
+text = "CINEMATICA - PRELUDIO"
+autowrap_mode = 3
+
+[node name="CAPITULO 5" type="Button" parent="DebugLayer/FoldableContainer/VBoxContainer" unique_id=802952086]
+layout_mode = 2
+text = "CAP 5"
+autowrap_mode = 3
