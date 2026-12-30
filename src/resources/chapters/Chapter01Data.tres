@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://cj1rkgtdq8qvv"]
 
 [ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_e6vml"]
+[ext_resource type="PackedScene" uid="uid://brenen8kheqqe" path="res://src/levels/chapter_01_aoao/scenes/cap1_aoao.tscn" id="1_wojs6"]
 
 [resource]
 script = ExtResource("1_e6vml")
 chapter_id = &"chapter_01"
 chapter_title = "CAPÍTULO I"
 subtitle = "AO AO"
+chapter_scene = ExtResource("1_wojs6")
 metadata/_custom_type_script = "uid://b14w33ueudbda"

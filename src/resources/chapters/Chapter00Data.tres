@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://ueh2i4qcrhr6"]
 
-[ext_resource type="PackedScene" uid="uid://bbmrk73hclvyq" path="res://mapas/nivel1/nivel1.tscn" id="1_qvdy8"]
+[ext_resource type="PackedScene" uid="uid://dijckavxhryhy" path="res://src/levels/chapter_00_tutorial_prologo/scenes/cap0_tutorial.tscn" id="1_qvdy8"]
 [ext_resource type="Script" uid="uid://b14w33ueudbda" path="res://src/resources/chapters/ChapterData.gd" id="1_u3ee0"]
 
 [resource]

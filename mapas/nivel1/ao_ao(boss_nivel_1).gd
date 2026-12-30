@@ -40,6 +40,7 @@ var jugadores_golpeados: Array[Node] = []
 var posicion_inicial: Vector2
 
 func _ready():
+	activar_encuentro()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var aoao = get_tree().get_first_node_in_group("aoao")
 	

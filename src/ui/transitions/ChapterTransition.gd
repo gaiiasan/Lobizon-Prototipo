@@ -18,6 +18,12 @@ func _ready() -> void:
 
 
 func play_transition(data: ChapterData) -> void:
+	
+	print("TRANSICIÓN INICIADA")
+	print("Fondo visible: ", $Fondo.visible)
+	print("Fondo tamaño: ", $Fondo.size)
+	print("Modulate: ", modulate)
+	
 	if data == null:
 		push_warning("ChapterTransition: Datos vacíos.")
 		return
@@ -45,4 +51,5 @@ func reveal_level() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, fade_duration)
 	await tween.finished
+	print("PANTALLA CUBIERTA")
 	visible = false

@@ -10,6 +10,7 @@ extends Node
 
 @onready var hud = $HUD/Hud
 @onready var oscuridad: ColorRect = $LocuraEfecto/ColorRect
+@onready var boton_siguiente = $DebugLayer/BotonSiguienteCapitulo
 
 @onready var jugador = $World/EntityRoot/Jugador
 @onready var jugador2 = $World/EntityRoot/Jugador2
@@ -19,49 +20,45 @@ extends Node
 
 var current_level: Node = null
 
-
 func _ready() -> void:
+	# Botón temporal de testing.
+	boton_siguiente.focus_mode = Control.FOCUS_NONE
+	boton_siguiente.pressed.connect(_probar_siguiente_capitulo)
 
-	# Vida del Hermano Mayor.
+	# Vida de los jugadores.
 	entidad_hermano.vida_cambiada.connect(hud.actualizar_vida_hermano)
-
-	# Vida del Lobizón.
 	entidad_lobizon.vida_cambiada.connect(hud.actualizar_vida_lobizon)
 
 	# Locura del Lobizón.
 	jugador2.locura_actualizada.connect(hud.actualizar_locura)
 	jugador2.locura_iniciada.connect(activar_efecto_locura)
 
-	# Inicializar las barras.
+	# Inicializar HUD.
 	hud.actualizar_vida_hermano(
 		entidad_hermano.vida_actual,
 		entidad_hermano.vida_maxima
 	)
-
 	hud.actualizar_vida_lobizon(
 		entidad_lobizon.vida_actual,
 		entidad_lobizon.vida_maxima
 	)
-
 	hud.actualizar_locura(
 		jugador2.locura_actual,
 		jugador2.locura_maxima
 	)
 
-	# Conectar los sistemas de progresión.
+	# Conectar progresión UNA sola vez.
 	chapter_flow.chapter_requested.connect(_on_chapter_requested)
 	chapter_flow.campaign_finished.connect(_on_campaign_finished)
 
 	if start_campaign_on_ready:
 		chapter_flow.start_campaign()
-	
-	# Conectar los sistemas de progresión.
-	chapter_flow.chapter_requested.connect(_on_chapter_requested)
-	chapter_flow.campaign_finished.connect(_on_campaign_finished)
 
-	# Iniciar la campaña solamente si está habilitado.
-	if start_campaign_on_ready:
-		chapter_flow.start_campaign()
+
+
+func _probar_siguiente_capitulo():
+	print("BOTON PRESIONADO")
+	chapter_flow.advance_to_next()
 
 func activar_efecto_locura():
 	oscuridad.visible = true
@@ -69,6 +66,7 @@ func activar_efecto_locura():
 
 	var tween = create_tween()
 	tween.tween_property(oscuridad, "color:a", 0.6, 3.0)
+
 
 func _on_chapter_requested(data: ChapterData) -> void:
 	if data == null:
@@ -83,10 +81,10 @@ func _on_chapter_requested(data: ChapterData) -> void:
 
 	load_level(data.chapter_scene)
 
-	# Darle un frame al motor para incorporar el nivel.
 	await get_tree().process_frame
 
-	chapter_transition.reveal_level()
+	await chapter_transition.reveal_level()
+
 
 
 

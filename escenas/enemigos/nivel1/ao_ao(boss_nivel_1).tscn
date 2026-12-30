@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://dtg231woj82vf" path="res://addons/BulletUpHell/Nodes/BuHBulletProperties.gd" id="8_kgb7g"]
 [ext_resource type="Script" uid="uid://jrpxpaxdndhj" path="res://addons/BulletUpHell/Bullet/animStates.gd" id="9_11ipf"]
 [ext_resource type="Script" uid="uid://ccuvd8n2fv7ry" path="res://addons/BulletUpHell/Bullet/BulletProps.gd" id="10_n1da7"]
-[ext_resource type="Script" uid="uid://bvv4ff7am47qq" path="res://mapas/entidades/entidad.gd" id="11_ini8n"]
+[ext_resource type="Script" uid="uid://cln7qqe3qpinb" path="res://src/gameplay/entities/Entity.gd" id="11_8fb1v"]
 [ext_resource type="StyleBox" uid="uid://d0n62okbyyel2" path="res://assets/hudsmith_dialogue/styles/slate/box_classic.tres" id="12_8fb1v"]
 [ext_resource type="Texture2D" uid="uid://cptxgjcd40nwd" path="res://addons/dialogue_blips/demo/art/knight.png" id="13_u3ulk"]
 
@@ -383,7 +383,7 @@ props = SubResource("PackedDataContainer_v7bf2")
 metadata/_custom_type_script = "uid://dtg231woj82vf"
 
 [node name="Entidad" type="Node" parent="." unique_id=588724125]
-script = ExtResource("11_ini8n")
+script = ExtResource("11_8fb1v")
 vida_maxima = 400.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1139395516]

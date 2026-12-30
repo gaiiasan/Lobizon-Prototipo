@@ -21,7 +21,7 @@
 [ext_resource type="Script" uid="uid://celgri0kj80tx" path="res://mapas/nivel1/gestor_de_partida.gd" id="18_xxpdu"]
 [ext_resource type="StyleBox" uid="uid://d0n62okbyyel2" path="res://assets/hudsmith_dialogue/styles/slate/box_classic.tres" id="19_t6s1k"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4gh72"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_48qj2"]
 texture = ExtResource("1_ae54k")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -217,7 +217,7 @@ texture_region_size = Vector2i(32, 32)
 14:11/0 = 0
 15:11/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_emr56"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t6s1k"]
 texture = ExtResource("2_cc7mr")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -477,7 +477,7 @@ texture_region_size = Vector2i(32, 32)
 14:15/0 = 0
 15:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l2is5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8pr1u"]
 texture = ExtResource("3_4sg0j")
 texture_region_size = Vector2i(32, 32)
 2:0/0 = 0
@@ -608,7 +608,7 @@ texture_region_size = Vector2i(32, 32)
 6:15/0 = 0
 7:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tww0k"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xxpdu"]
 texture = ExtResource("4_p84r7")
 texture_region_size = Vector2i(32, 32)
 3:0/0 = 0
@@ -866,7 +866,7 @@ texture_region_size = Vector2i(32, 32)
 0:12/0 = 0
 9:12/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqsoc"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vjjaf"]
 texture = ExtResource("5_jgtha")
 texture_region_size = Vector2i(32, 32)
 1:0/0 = 0
@@ -1123,7 +1123,7 @@ texture_region_size = Vector2i(32, 32)
 14:15/0 = 0
 15:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mdpx5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5nqfs"]
 texture = ExtResource("6_8bbnl")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -1379,12 +1379,12 @@ texture_region_size = Vector2i(32, 32)
 
 [sub_resource type="TileSet" id="TileSet_itdw1"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_4gh72")
-sources/1 = SubResource("TileSetAtlasSource_emr56")
-sources/3 = SubResource("TileSetAtlasSource_l2is5")
-sources/4 = SubResource("TileSetAtlasSource_tww0k")
-sources/5 = SubResource("TileSetAtlasSource_yqsoc")
-sources/6 = SubResource("TileSetAtlasSource_mdpx5")
+sources/0 = SubResource("TileSetAtlasSource_48qj2")
+sources/1 = SubResource("TileSetAtlasSource_t6s1k")
+sources/3 = SubResource("TileSetAtlasSource_8pr1u")
+sources/4 = SubResource("TileSetAtlasSource_xxpdu")
+sources/5 = SubResource("TileSetAtlasSource_vjjaf")
+sources/6 = SubResource("TileSetAtlasSource_5nqfs")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vedyh"]
 texture = ExtResource("1_f1gbh")
