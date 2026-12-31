@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://gv0utqctrx52" path="res://src/ui/hud/HUD.tscn" id="13_abs11"]
 [ext_resource type="PackedScene" uid="uid://bdnyw6h23v6hq" path="res://src/ui/transitions/LocuraEfecto.tscn" id="14_jb2a4"]
 [ext_resource type="Script" uid="uid://cc4glld5o4yyp" path="res://src/core/main_game/CamaraCoperativa.gd" id="15_sphv8"]
+[ext_resource type="Script" uid="uid://cpi10x4u5415w" path="res://src/core/main_game/debug_layer.gd" id="18_jb2a4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jb2a4"]
 friction = 0.0
@@ -117,6 +118,7 @@ visible = false
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=755912773]
 process_mode = 3
 layer = 40
+script = ExtResource("18_jb2a4")
 
 [node name="BotonSiguienteCapitulo" type="Button" parent="DebugLayer" unique_id=1559603446]
 offset_left = 9.0
@@ -179,3 +181,11 @@ autowrap_mode = 3
 layout_mode = 2
 text = "CAP 5"
 autowrap_mode = 3
+
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 0" to="DebugLayer" method="_on_capitulo_0_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 1" to="DebugLayer" method="_on_capitulo_1_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 2" to="DebugLayer" method="_on_capitulo_2_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 3" to="DebugLayer" method="_on_capitulo_3_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 4" to="DebugLayer" method="_on_capitulo_4_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 6" to="DebugLayer" method="_on_capitulo_6_pressed"]
+[connection signal="pressed" from="DebugLayer/FoldableContainer/VBoxContainer/CAPITULO 5" to="DebugLayer" method="_on_capitulo_5_pressed"]
