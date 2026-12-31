@@ -1,0 +1,51 @@
+Convenciones de trabajo:
+
+
+Mantener cada sistema en la carpeta correspondiente a su responsabilidad.
+
+Agrupar escenas y scripts relacionados.
+
+Evitar duplicar recursos compartidos.
+
+Utilizar señales para comunicar sistemas desacoplados.
+
+Evitar referencias innecesarias a nodos de otras escenas.
+
+No agregar lógica particular de un capítulo a MainGame.
+
+No modificar sistemas centrales sin comprobar qué otras escenas dependen de ellos.
+
+Mantener los nombres de grupos y señales consistentes.
+
+No modificar archivos internos de addons para resolver necesidades particulares del juego.
+
+Antes de eliminar o mover un recurso, comprobar sus referencias y dependencias en Godot.
+
+
+------------------------------------------
+
+
+Git y colaboración:
+
+La rama main debe conservar una versión estable del proyecto.
+El desarrollo de sistemas y contenido nuevo debe realizarse en ramas de trabajo independientes.
+
+----- Flujo recomendado: -----
+
+Actualizar la rama de desarrollo.
+
+Crear una rama para la tarea.
+
+Realizar cambios y probarlos.
+
+Hacer commits descriptivos.
+
+Abrir un Pull Request.
+
+Revisar los cambios antes de integrarlos.
+
+Evitar que varios integrantes modifiquen simultáneamente los mismos sistemas centrales sin coordinación.
+
+
+
+

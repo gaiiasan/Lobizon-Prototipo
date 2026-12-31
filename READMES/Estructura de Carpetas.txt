@@ -1,0 +1,119 @@
+Estructura del proyecto
+
+El código fuente del juego se encuentra dentro de src/. Los recursos externos y complementos se mantienen separados.
+
+mini-lobi/
+├── addons/
+│   └── BulletUpHell/
+├── assets/
+├── src/
+│   ├── core/
+│   ├── gameplay/
+│   ├── levels/
+│   ├── narrative/
+│   ├── resources/
+│   └── ui/
+└── project.godot
+
+
+src/core/ — Sistemas centrales
+
+Contiene los sistemas que coordinan el funcionamiento general del juego. No corresponde a la lógica particular de un jefe o capítulo.
+
+autoload/: scripts globales registrados como Autoload en Godot. Se utilizan únicamente cuando una funcionalidad necesita acceso global y persistente.
+
+chapter_flow/: controla la progresión de capítulos, mantiene el capítulo actual y emite las señales para solicitar cambios.
+
+main_game/: contiene la escena principal y los sistemas que coordinan la partida, como la cámara cooperativa y el gestor de partida.
+
+
+src/gameplay/ — Sistemas de juego
+
+Contiene las entidades y mecánicas que participan directamente en el gameplay.
+
+abilities/: habilidades de los personajes y sus mecánicas.
+
+combat/: sistemas y componentes compartidos relacionados con el combate.
+
+entities/: entidades del juego.
+
+bosses/: cada jefe tiene su propia carpeta, con su escena y scripts particulares. Ejemplo: AoAo/.
+
+players/: personajes jugables.
+
+hermano_mayor/: escena, script y proyectiles propios del Hermano Mayor.
+
+lobizon/: escena y script del Lobizón.
+
+Entity.gd: componente compartido de entidad, responsable de gestionar aspectos comunes como la vida, el daño, la muerte y la curación.
+
+npcs(descarte)/: contenido heredado del prototipo anterior, conservado fuera del gameplay activo mientras se decide su reutilización.
+
+
+src/levels/ — Capítulos
+
+Cada capítulo tiene su propia carpeta independiente.
+
+Estructura prevista:
+
+chapter_XX_nombre/
+├── assets/
+├── scenes/
+└── scripts/
+
+assets/: recursos exclusivos del capítulo.
+
+scenes/: escena principal del capítulo y otras escenas específicas de su escenario.
+
+scripts/: lógica particular del capítulo.
+
+Los recursos compartidos entre capítulos no deben duplicarse innecesariamente. Los personajes, proyectiles y sistemas reutilizables pertenecen a sus carpetas correspondientes fuera de levels/.
+
+
+src/narrative/ — Narrativa
+
+Contiene los elementos narrativos independientes del gameplay.
+
+cinematica/: escenas y recursos relacionados con secuencias cinematográficas.
+
+dialogue/: diálogos y recursos de conversación.
+
+
+src/resources/ — Recursos de configuración
+
+Contiene recursos .tres y otros datos configurables.
+
+attacks/: recursos de configuración de ataques.
+
+bosses/: datos configurables de jefes.
+
+chapters/: recursos ChapterData que definen la información de cada capítulo.
+
+Los recursos permiten separar los datos de configuración de la implementación de los sistemas.
+
+
+src/ui/ — Interfaz de usuario
+
+Contiene las escenas y scripts de interfaz.
+
+dialogs/: componentes de interfaz para diálogos.
+
+hud/: HUD, barras de vida, barra de locura y Game Over.
+
+menus/: menús del juego, incluyendo el futuro menú de pausa.
+
+transitions/: transiciones entre capítulos y efectos de pantalla, como el efecto de locura.
+
+
+addons/ — Complementos
+
+Contiene complementos externos utilizados por el proyecto.
+
+Actualmente se utiliza Bullet Up Hell, destinado a la creación y administración de patrones de proyectiles.
+
+No modificar los archivos internos del complemento para implementar ataques particulares. Configurar y utilizar sus componentes desde las escenas y scripts del juego.
+
+
+assets/ — Recursos generales
+
+Contiene recursos visuales, sonoros y otros elementos compartidos que no pertenecen exclusivamente a un capítulo o entidad.

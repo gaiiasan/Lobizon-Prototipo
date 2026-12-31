@@ -1,0 +1,163 @@
+Arquitectura principal: MainGame
+
+MainGame.tscn es la escena principal y el punto de coordinación de la partida.
+
+Su responsabilidad es mantener activos los sistemas persistentes, cargar los capítulos y conectar los diferentes componentes del juego.
+
+Estructura de MainGame
+
+MainGame
+│
+├── Systems
+│   ├── ChapterFlow
+│   └── GestorDePartida
+│
+├── World
+│   ├── LevelRoot
+│   ├── EntityRoot
+│   │   ├── Jugador
+│   │   └── Jugador2
+│   │
+│   └── EffectRoot
+│
+├── Camera2D
+│
+├── HUD
+│   └── Hud
+│
+├── LocuraEfecto
+│
+├── PauseLayer
+│
+├── TransitionLayer
+│   └── ChapterTransition
+│
+└── DebugLayer
+
+Systems:
+
+Contiene los sistemas que coordinan la partida.
+
+
+ChapterFlow:
+
+Administra el orden de los capítulos y mantiene el estado de progresión.
+
+Sus responsabilidades son:
+
+Mantener la lista de capítulos.
+
+Registrar el índice del capítulo actual.
+
+Iniciar la campaña.
+
+Iniciar un capítulo específico mediante start_at(index).
+
+Avanzar al siguiente capítulo.
+
+Emitir chapter_requested cuando se solicita cargar un capítulo.
+
+Emitir campaign_finished al terminar la lista.
+
+ChapterFlow no instancia escenas ni administra directamente el mundo. Se encarga de decidir qué capítulo corresponde iniciar y comunicarlo mediante señales.
+
+
+GestorDePartida:
+
+Administra el estado general de la partida.
+
+Actualmente se encarga de detectar cuándo ambos jugadores murieron, mostrar Game Over y permitir reiniciar la partida.
+
+
+World:
+
+Contiene los elementos del mundo de juego.
+
+
+LevelRoot:
+
+Es el contenedor de la escena del capítulo activo.
+
+Cuando se solicita otro capítulo, MainGame elimina la instancia anterior y agrega la nueva dentro de este nodo.
+
+Solo debe contener el nivel actualmente cargado.
+
+
+EntityRoot:
+
+Contiene las entidades persistentes de la partida, actualmente los dos personajes jugables.
+
+Los jugadores permanecen fuera de LevelRoot para evitar destruirlos cuando se cambia de capítulo.
+
+Esto permite conservar sus instancias y sistemas asociados durante la progresión.
+
+
+EffectRoot:
+
+Está reservado para efectos temporales que pertenecen al mundo, como efectos visuales o entidades de corta duración.
+
+No debe utilizarse como reemplazo de EntityRoot ni de LevelRoot.
+
+
+Camera2D:
+
+Es la cámara cooperativa persistente.
+
+Busca a los jugadores mediante sus grupos:
+
+hermanomayor
+
+lobizon
+
+Calcula el punto medio entre ambos y desplaza suavemente la cámara hacia esa posición.
+
+Al estar fuera de LevelRoot, no necesita crearse nuevamente en cada capítulo.
+
+
+HUD:
+
+Contiene la interfaz persistente durante la partida.
+
+Actualmente muestra:
+
+Vida del Hermano Mayor.
+
+Vida del Lobizón.
+
+Nivel de locura del Lobizón.
+
+Pantalla de Game Over.
+
+MainGame conecta las señales de los jugadores con las funciones correspondientes del HUD para mantener actualizados sus valores.
+
+
+LocuraEfecto:
+
+Contiene el efecto visual de pantalla asociado a la locura del Lobizón.
+
+Se activa mediante una señal del personaje y se mantiene separado del HUD.
+
+
+PauseLayer:
+
+CanvasLayer reservado para implementar el menú de pausa.
+
+El menú todavía está pendiente de desarrollo.
+
+La futura implementación deberá contemplar la pausa y reanudación de la partida sin destruir las escenas ni reiniciar los sistemas persistentes.
+
+
+TransitionLayer:
+
+Contiene ChapterTransition, responsable de mostrar las transiciones entre capítulos.
+
+Recibe un recurso ChapterData, muestra su título, subtítulo y texto introductorio, y controla la animación de entrada y salida.
+
+
+DebugLayer:
+
+Contiene herramientas temporales de prueba.
+
+Actualmente permite avanzar capítulos y seleccionarlos manualmente mediante botones.
+
+Estos elementos son herramientas de desarrollo y no deben confundirse con la interfaz definitiva del juego.

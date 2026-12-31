@@ -1,0 +1,24 @@
+Los siguientes elementos están previstos, pero todavía necesitan implementación o integración:
+------------ 
+
+
+Sistema de spawn de los dos jugadores por capítulo.
+
+Menú de pausa.
+
+Transición automática al siguiente capítulo al finalizar un combate.
+
+Configuración y precarga de pools de proyectiles de Bullet Up Hell.
+
+Escenas base reutilizables para capítulos y jefes.
+
+Implementación de los capítulos que todavía no tienen escena asignada.
+
+Sistema de "Mercy"
+
+Organización de carpetas de assets - realizar al tener assets finales
+
+
+
+-------------- 
+Esta lista debe actualizarse a medida que se completen los sistemas.
