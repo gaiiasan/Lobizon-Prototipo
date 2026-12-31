@@ -1398,3 +1398,11 @@ offset_bottom = 603.0
 theme_override_font_sizes/font_size = 28
 text = "Presiona FLECHAS para moverte, Click Izquierdo para atacer y Click Derecho para calmar a tu hermano con la chancla"
 autowrap_mode = 3
+
+[node name="SpawnPuntos" type="Node2D" parent="." unique_id=66416589]
+
+[node name="HermanoMayor" type="Marker2D" parent="SpawnPuntos" unique_id=98789489]
+position = Vector2(625, 248)
+
+[node name="Lobizon" type="Marker2D" parent="SpawnPuntos" unique_id=940113008]
+position = Vector2(430, 499)

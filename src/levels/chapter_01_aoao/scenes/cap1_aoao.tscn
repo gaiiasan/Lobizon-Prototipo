@@ -1394,4 +1394,10 @@ tile_set = SubResource("TileSet_knqer")
 [node name="AoAo(BossNivel1)" parent="Enemigo" unique_id=1797026706 instance=ExtResource("7_cr2ev")]
 position = Vector2(584, 702)
 
-[node name="Spawn" type="Node2D" parent="." unique_id=1380748857]
+[node name="SpawnPuntos" type="Node2D" parent="." unique_id=1380748857]
+
+[node name="HermanoMayor" type="Marker2D" parent="SpawnPuntos" unique_id=452519339]
+position = Vector2(546, 475)
+
+[node name="Lobizon" type="Marker2D" parent="SpawnPuntos" unique_id=520898869]
+position = Vector2(625, 476)

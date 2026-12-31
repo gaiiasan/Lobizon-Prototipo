@@ -18,10 +18,10 @@ func _on_capitulo_4_pressed() -> void:
 	seleccionar_capitulo(4)
 
 func _on_capitulo_6_pressed() -> void:
-	seleccionar_capitulo(6)
+	seleccionar_capitulo(5)
 
 func _on_capitulo_5_pressed() -> void:
-	seleccionar_capitulo(5)
+	seleccionar_capitulo(6)
 
 func seleccionar_capitulo(indice: int):
 	chapter_flow.start_at(indice)

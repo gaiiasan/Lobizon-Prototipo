@@ -4,6 +4,10 @@ extends Node
 @export_group("Campaign")
 @export var start_campaign_on_ready: bool = false
 
+@onready var camara = $Camera2D
+@onready var colisiones_camara = $Camera2D/StaticBody2D
+var formas_colision_camara: Array[CollisionShape2D] = []
+
 @onready var chapter_flow = $Systems/ChapterFlow
 @onready var chapter_transition = $TransitionLayer/ChapterTransition
 @onready var level_root: Node2D = $World/LevelRoot
@@ -21,6 +25,12 @@ extends Node
 var current_level: Node = null
 
 func _ready() -> void:
+	formas_colision_camara.clear()
+
+	for hijo in colisiones_camara.get_children():
+		if hijo is CollisionShape2D:
+			formas_colision_camara.append(hijo)
+	
 	# Botón temporal de testing.
 	boton_siguiente.focus_mode = Control.FOCUS_NONE
 	boton_siguiente.pressed.connect(_probar_siguiente_capitulo)
@@ -54,8 +64,6 @@ func _ready() -> void:
 	if start_campaign_on_ready:
 		chapter_flow.start_campaign()
 
-
-
 func _probar_siguiente_capitulo():
 	print("BOTON PRESIONADO")
 	chapter_flow.advance_to_next()
@@ -77,11 +85,29 @@ func _on_chapter_requested(data: ChapterData) -> void:
 		push_warning("MainGame: El capítulo no tiene una escena asignada.")
 		return
 
+	# Detener cámara y comenzar transición.
+	camara.detener_seguimiento()
+
 	await chapter_transition.play_transition(data)
 
+	# Desactivar colisiones.
+	await activar_colisiones_camara(false)
+
+	# Cargar capítulo.
 	load_level(data.chapter_scene)
 
 	await get_tree().process_frame
+
+	# Ubicar jugadores.
+	_ubicar_jugadores_en_spawn()
+
+	# Sincronizar cámara con las nuevas posiciones.
+	camara.iniciar_seguimiento()
+
+	await get_tree().physics_frame
+
+	# Reactivar colisiones.
+	await activar_colisiones_camara(true)
 
 	await chapter_transition.reveal_level()
 
@@ -107,3 +133,47 @@ func load_level(level_scene: PackedScene) -> void:
 
 func _on_campaign_finished() -> void:
 	print("Campaña finalizada.")
+	
+func _ubicar_jugadores_en_spawn() -> void:
+	print("=== SISTEMA DE SPAWN ===")
+
+	print("Cantidad de niveles en LevelRoot: ", level_root.get_child_count())
+
+	if level_root.get_child_count() == 0:
+		print("ERROR: No hay ningún nivel cargado.")
+		return
+
+	var nivel_actual = level_root.get_child(0)
+	print("Nivel actual: ", nivel_actual.name)
+
+	var puntos_spawn = nivel_actual.get_node_or_null("SpawnPuntos")
+
+	if puntos_spawn == null:
+		print("ERROR: No se encontró PuntosDeSpawn.")
+		return
+
+	print("Puntos de spawn encontrados.")
+
+	var spawn_hermano = puntos_spawn.get_node_or_null("HermanoMayor")
+	var spawn_lobizon = puntos_spawn.get_node_or_null("Lobizon")
+
+	print("Spawn hermano: ", spawn_hermano)
+	print("Spawn lobizon: ", spawn_lobizon)
+
+	if spawn_hermano != null:
+		print("Posición hermano: ", spawn_hermano.global_position)
+		$World/EntityRoot/Jugador.global_position = spawn_hermano.global_position
+
+	if spawn_lobizon != null:
+		print("Posición lobizon: ", spawn_lobizon.global_position)
+		$World/EntityRoot/Jugador2.global_position = spawn_lobizon.global_position
+
+	print("Posición final jugador 1: ", $World/EntityRoot/Jugador.global_position)
+	print("Posición final jugador 2: ", $World/EntityRoot/Jugador2.global_position)
+
+# problemitas ocn la camara y sus colisioens
+func activar_colisiones_camara(activar: bool) -> void:
+	for forma in formas_colision_camara:
+		forma.set_deferred("disabled", not activar)
+
+	await get_tree().physics_frame
