@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxcgp5wsobexu"]
 
-[ext_resource type="Script" uid="uid://bufuhl5f6rbr" path="res://mapas/nivel1/enemigos/aldeano(enemigo_niv_1).gd" id="1_m65al"]
+[ext_resource type="Script" uid="uid://brpywhyh8reof" path="res://src/gameplay/entities/npcs(descarte)/aldeano(enemigo_niv_1).gd" id="1_xpbml"]
 [ext_resource type="Texture2D" uid="uid://6aho1qvtx6ij" path="res://assets/aldeanos/bakers_apprentice_walk_idle_sheet.png" id="2_hvblh"]
 [ext_resource type="Texture2D" uid="uid://bbt2c080raegh" path="res://assets/aldeanos/barber_walk_idle_sheet.png" id="3_4nud6"]
 [ext_resource type="Texture2D" uid="uid://rsiq4u1ipwli" path="res://assets/aldeanos/barista_walk_idle_sheet.png" id="4_o6h8b"]
@@ -917,7 +917,7 @@ r_scale_multi_scale_variation = Vector3(0, 0, 0)
 scale = Vector2(2.8400002, 2.8400002)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_m65al")
+script = ExtResource("1_xpbml")
 globo_dialogo = NodePath("Dialogo")
 label_dialogo = NodePath("Dialogo/Label")
 variantes_skin = Array[SpriteFrames]([SubResource("SpriteFrames_s263b"), SubResource("SpriteFrames_ym84p"), SubResource("SpriteFrames_lokce"), SubResource("SpriteFrames_8mrkd"), SubResource("SpriteFrames_1i4ht"), SubResource("SpriteFrames_emr56"), SubResource("SpriteFrames_l2is5"), SubResource("SpriteFrames_tww0k"), SubResource("SpriteFrames_yqsoc"), SubResource("SpriteFrames_mdpx5"), SubResource("SpriteFrames_o258p"), SubResource("SpriteFrames_exs2y"), SubResource("SpriteFrames_ug0m3")])

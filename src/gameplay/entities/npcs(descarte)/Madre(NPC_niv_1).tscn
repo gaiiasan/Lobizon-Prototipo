@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://x3bkt8drs4wu"]
 
-[ext_resource type="Script" uid="uid://c7bsk0xjq44ep" path="res://mapas/nivel1/madre(npc_niv_1).gd" id="1_xfcp8"]
+[ext_resource type="Script" uid="uid://xs153n67uvnn" path="res://src/gameplay/entities/npcs(descarte)/madre(npc_niv_1).gd" id="1_shory"]
 [ext_resource type="Texture2D" uid="uid://bx1gm0kljv27w" path="res://assets/aldeanos/grandma_walk_idle_sheet.png" id="7_jw7jo"]
 [ext_resource type="Texture2D" uid="uid://61ew1ls3cjpe" path="res://addons/dialogue_blips/demo/art/merchant.png" id="8_5xrso"]
 [ext_resource type="Texture2D" uid="uid://dm8433qyaqxhn" path="res://assets/PLAYER1/cowboy_reload_right_spritesheet.png" id="16_jlmql"]
@@ -170,7 +170,7 @@ process_mode = 3
 scale = Vector2(2.8400002, 2.8400002)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_xfcp8")
+script = ExtResource("1_shory")
 
 [node name="Col" type="CollisionShape2D" parent="." unique_id=1343800279]
 shape = SubResource("CapsuleShape2D_0tc53")

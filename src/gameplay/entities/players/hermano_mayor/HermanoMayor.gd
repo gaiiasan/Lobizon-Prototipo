@@ -4,7 +4,8 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 #REFES APRA ATACAR
-@export var escena_proyectil: PackedScene
+#@export var proyectil_hermano: PackedScene
+@export var proyectil_hermano: PackedScene
 @onready var punto_disparo: Marker2D = $PuntoDisparo
 var esta_disparando := false
 
@@ -86,7 +87,7 @@ func disparar():
 	esta_disparando = true
 	sprite.play("shoot")
 
-	var proyectil = escena_proyectil.instantiate()
+	var proyectil = proyectil_hermano.instantiate()
 
 	var direccion = global_position.direction_to(
 		get_global_mouse_position()

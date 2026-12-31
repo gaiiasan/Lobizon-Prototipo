@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="MiniLobi"
-run/main_scene="uid://bbmrk73hclvyq"
+run/main_scene="uid://ugyu75bqbw5x"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Spawning="*uid://gixop20d1d75"
-Global="*uid://dj4qeun6cinpk"
+Globales="*uid://inyt15di0oyw"
 
 [display]
 

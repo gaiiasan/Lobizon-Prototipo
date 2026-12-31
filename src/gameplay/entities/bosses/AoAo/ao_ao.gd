@@ -154,6 +154,7 @@ func estampida():
 	var lobizon = get_tree().get_first_node_in_group("lobizon")
 
 	var jugadores = [hermano, lobizon]
+	var direccion: Vector2
 
 	for objetivo in jugadores:
 		if not is_instance_valid(objetivo):
@@ -162,7 +163,7 @@ func estampida():
 		# ANTICIPACIÓN
 		
 		var posicion_objetivo = objetivo.global_position
-		var direccion = global_position.direction_to(posicion_objetivo)
+		direccion = global_position.direction_to(posicion_objetivo)
 
 		var tiempo = 0.0
 
@@ -211,7 +212,7 @@ func estampida():
 		await get_tree().create_timer(1.0).timeout
 		
 	# Volver lentamente al punto inicial
-	var direccion = global_position.direction_to(posicion_inicial)
+	direccion = global_position.direction_to(posicion_inicial)
 
 	while global_position.distance_to(posicion_inicial) > 5.0:
 		velocity = direccion * velocidad_anticipacion

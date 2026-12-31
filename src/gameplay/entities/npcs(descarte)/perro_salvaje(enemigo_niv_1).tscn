@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://vrkk6bmbrofr"]
 
-[ext_resource type="Script" uid="uid://tl54bcss1rd4" path="res://mapas/nivel1/perro_salvaje(enemigo_niv_1).gd" id="1_3fsy7"]
+[ext_resource type="Script" uid="uid://cey51kisk82qm" path="res://src/gameplay/entities/npcs(descarte)/perro_salvaje(enemigo_niv_1).gd" id="1_5nrf1"]
+[ext_resource type="Script" uid="uid://cln7qqe3qpinb" path="res://src/gameplay/entities/Entity.gd" id="2_mwqfv"]
 [ext_resource type="Texture2D" uid="uid://cbfxws5eqm4hv" path="res://assets/Shadow dog-Sheet.png" id="2_pi5iv"]
-[ext_resource type="Script" uid="uid://bvv4ff7am47qq" path="res://mapas/entidades/entidad.gd" id="3_08t81"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
 radius = 8.0
@@ -102,7 +102,7 @@ animations = [{
 scale = Vector2(1.5600007, 1.5600007)
 collision_layer = 4
 collision_mask = 7
-script = ExtResource("1_3fsy7")
+script = ExtResource("1_5nrf1")
 
 [node name="Col" type="CollisionShape2D" parent="." unique_id=196204286]
 rotation = -1.5707964
@@ -129,7 +129,7 @@ shape = SubResource("RectangleShape2D_68ere")
 debug_color = Color(0.97078675, 0, 0.45557922, 0.41960785)
 
 [node name="Entidad" type="Node" parent="." unique_id=90635637]
-script = ExtResource("3_08t81")
+script = ExtResource("2_mwqfv")
 vida_maxima = 40.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=573197616]

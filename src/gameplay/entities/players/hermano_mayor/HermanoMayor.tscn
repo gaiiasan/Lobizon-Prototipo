@@ -161,7 +161,7 @@ animations = [{
 [node name="Jugador" type="CharacterBody2D" unique_id=1981147303 groups=["hermanomayor", "players"]]
 collision_mask = 142
 script = ExtResource("1_lnhpq")
-escena_proyectil = ExtResource("2_0aifi")
+proyectil_hermano = ExtResource("2_0aifi")
 chancla_hermano = ExtResource("3_p8wox")
 
 [node name="Col" type="CollisionShape2D" parent="." unique_id=2058630536]

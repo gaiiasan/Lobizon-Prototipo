@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpq0xdnu8sj2o"]
 
-[ext_resource type="Script" uid="uid://caiauda6m3wkk" path="res://mapas/entidades/chancla_hermano.gd" id="1_swif5"]
+[ext_resource type="Script" uid="uid://kahrl0aakjm2" path="res://src/gameplay/entities/players/hermano_mayor/proyectiles/chancla_hermano.gd" id="1_dv4ws"]
 [ext_resource type="Texture2D" uid="uid://py6h036l83s8" path="res://assets/chancla.png" id="2_swif5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
@@ -8,7 +8,7 @@
 [node name="ChanclaHermano" type="Area2D" unique_id=895367988]
 collision_layer = 64
 collision_mask = 2
-script = ExtResource("1_swif5")
+script = ExtResource("1_dv4ws")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=649895957]
 texture_filter = 1
